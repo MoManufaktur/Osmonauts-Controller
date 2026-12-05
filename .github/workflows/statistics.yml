@@ -4,6 +4,7 @@
 #
 # Setup (once):
 #   1. Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#      (until then the data is archived and the page step is skipped - the run does not fail)
 #   2. Optional, for page views and clones: fine-grained personal access token for this repository with
 #      repository permission "Administration: Read-only" → Settings → Secrets and variables → Actions
 #      → New repository secret TRAFFIC_TOKEN. Without it, devices, downloads and build reports are still counted.
@@ -62,9 +63,23 @@ jobs:
           cp docs/osmonauts_spuelvorgaenge_3d.html site/animation.html
           cp docs/osmonauts_blockschaltbild.png site/blockschaltbild.png
 
+      - name: Is GitHub Pages enabled?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null | grep -q workflow; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is not enabled (Settings → Pages → Source: GitHub Actions) - statistics archived, page not published"
+          fi
+
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.enabled == 'true'
         with:
           path: site
 
       - id: deploy
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/deploy-pages@v4
