@@ -1,10 +1,19 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/osmonauts_logo_flach_dunkel.svg">
+    <img src="docs/logo/osmonauts_logo_flach_hell.svg" alt="Osmonauts – OpenOsmosis Controller" width="520">
+  </picture>
+</p>
+
 # Osmonauts – OpenOsmosis Controller
+
+**Project page with the newest firmware and download statistics: https://momanufaktur.github.io/Osmonauts-Controller/**
 
 **Reverse osmosis controller for Arduino – free for private, non-commercial use**
 by **Kai Mommsen & Elias Dörre**
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-[![Built an Osmonauts? Tell us!](https://img.shields.io/badge/Osmonauts-register%20your%20build-1D9E75.svg)](https://github.com/MoManufaktur/osmonauts-controller/issues/new?template=build-report.yml)
+[![Built an Osmonauts? Tell us!](https://img.shields.io/badge/Osmonauts-register%20your%20build-0B6FA8.svg)](https://github.com/MoManufaktur/osmonauts-controller/issues/new?template=build-report.yml)
 
 Osmonauts turns a DIY reverse osmosis (RO) system into a self-cleaning water station: it flushes the
 membrane before and after every tapping, rinses out standing water, flushes automatically when the

@@ -9,6 +9,7 @@ writes into <folder>:
   downloads.json               per run: download counter of every release asset
                                (ping-*.json = daily update checks of ESP32 controllers)
   summary.json                 stars, forks, watchers, build reports, totals
+  latest_release.json          newest published release: tag, date, notes, files with size and downloads
 """
 import datetime, json, os, sys, urllib.error, urllib.request
 
@@ -63,6 +64,20 @@ for rel in api('/releases?per_page=100'):
         snapshot[f"{rel['tag_name']}/{asset['name']}"] = asset['download_count']
 downloads[today] = snapshot
 save('downloads.json', downloads)
+
+# newest release (for the landing page)
+try:
+    rel = api('/releases/latest')
+    save('latest_release.json', {
+        'tag': rel['tag_name'], 'name': rel.get('name') or rel['tag_name'], 'url': rel['html_url'],
+        'published': (rel.get('published_at') or '')[:10], 'notes': rel.get('body') or '',
+        'assets': [{'name': a['name'], 'size': a['size'], 'downloads': a['download_count'],
+                    'url': a['browser_download_url']} for a in rel.get('assets', [])],
+    })
+except urllib.error.HTTPError as e:
+    if e.code != 404:                                    # 404 = no release published yet
+        raise
+    print('::notice::no release published yet')
 
 # build reports (issues with label build-report)
 reports = api('/issues?labels=build-report&state=all&per_page=100')

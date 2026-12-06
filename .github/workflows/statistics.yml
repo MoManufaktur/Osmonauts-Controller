@@ -1,5 +1,6 @@
-# Osmonauts – daily statistics: archives traffic, release downloads (= active ESP32 devices)
-# and build reports on the branch "traffic-stats", then publishes the statistics page on GitHub Pages:
+# Osmonauts – project page and daily statistics: archives traffic, release downloads (= active ESP32 devices)
+# and build reports on the branch "traffic-stats", then publishes the project page (logo, newest release,
+# download statistics) on GitHub Pages:
 #   https://momanufaktur.github.io/Osmonauts-Controller/
 #
 # Setup (once):
@@ -13,6 +14,11 @@ name: Statistics
 on:
   schedule:
     - cron: "17 3 * * *"
+  release:
+    types: [published]          # new version -> page shows it right away
+  push:
+    branches: [main]
+    paths: [docs/logo/**, tools/stats_page.py, tools/traffic_archive.py, .github/workflows/statistics.yml]
   workflow_dispatch:
 permissions:
   contents: write
