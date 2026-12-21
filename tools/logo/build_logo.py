@@ -3,7 +3,7 @@
 
 usage: python3 tools/logo/build_logo.py <fonts folder> <output folder>
 
-<fonts folder> needs cormorant-garamond-latin-600-normal.woff2 and lato-latin-700-normal.woff2
+<fonts folder> needs cormorant-garamond-latin-600-normal.woff2, lato-latin-400-normal.woff2 and lato-latin-700-normal.woff2
 (npm: @fontsource/cormorant-garamond, @fontsource/lato - both SIL Open Font License).
 All text is converted to paths, so the SVG files need no fonts.
 
@@ -24,6 +24,7 @@ FONTS, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 SERIF = os.path.join(FONTS, 'cormorant-garamond-latin-600-normal.woff2')
 SANS = os.path.join(FONTS, 'lato-latin-700-normal.woff2')
+SANS_REGULAR = os.path.join(FONTS, 'lato-latin-400-normal.woff2')
 
 TIEFBLAU, AQUA_HELL, WASSERBLAU, AQUA, NACHTBLAU, GLETSCHER = '#0B6FA8', '#2CCFEF', '#0095E3', '#00D8F1', '#0B1C2A', '#F3F8FA'
 
@@ -190,8 +191,34 @@ def build():
     SW = 7.5
     files['favicon.svg'] = svg(128, 128, mark_group(TIEFBLAU, 'translate(-4,6) scale(1.13)', simple=True), 'Osmonauts', GLETSCHER)
     SW = 4.2
+    # 4 social card 1280 x 640 (link preview on WhatsApp, LinkedIn, Facebook, Signal, X; GitHub "Social preview")
+    CW, CH = 1280, 640
+    logo = files['osmonauts_logo_flach_hell.svg']
+    inner = logo[logo.index('</title>') + 8:logo.rindex('</svg>')]
+    lw = 960
+    lh = lw * H / W
+    lx, ly = (CW - lw) / 2, 150
+    tag_d, tag_w = text_path(SANS_REGULAR, 'Freie Steuerung für DIY-Umkehrosmoseanlagen · Arduino & ESP32', 34, 0, 0)
+    tag_d, _ = text_path(SANS_REGULAR, 'Freie Steuerung für DIY-Umkehrosmoseanlagen · Arduino & ESP32', 34, (CW - tag_w) / 2, ly + lh + 52)
+    by_d, by_w = text_path(SANS, 'KAI MOMMSEN & ELIAS DÖRRE · MOMANUFAKTUR WASSERVEREDELUNG', 17, 0, 0, tracking=0.14)
+    by_d, _ = text_path(SANS, 'KAI MOMMSEN & ELIAS DÖRRE · MOMANUFAKTUR WASSERVEREDELUNG', 17, (CW - by_w) / 2, CH - 52, tracking=0.14)
+    wave = ' '.join(['M0,560'] + [f'q{20},{-14} {40},0 t40,0' for _ in range(16)])
+    card = (f'<rect width="{CW}" height="{CH}" fill="{GLETSCHER}"/>'
+            f'<svg x="{lx:.1f}" y="{ly}" width="{lw}" height="{lh:.1f}" viewBox="0 0 {W} {H}">{inner}</svg>'
+            f'<path d="{tag_d}" fill="{NACHTBLAU}"/>'
+            f'<path d="{wave}" fill="none" stroke="{WASSERBLAU}" stroke-width="3" stroke-linecap="round" opacity=".55"/>'
+            f'<path d="{by_d}" fill="{TIEFBLAU}"/>')
+    files['osmonauts_social.svg'] = svg(CW, CH, card, 'Osmonauts – OpenOsmosis Controller')
     for name, data in files.items():
         open(os.path.join(OUT, name), 'w', encoding='utf-8').write(data)
+    try:                                   # PNG for link previews (social networks do not show SVG)
+        import cairosvg
+        cairosvg.svg2png(bytestring=files['osmonauts_social.svg'].encode(), write_to=os.path.join(OUT, 'osmonauts_social.png'))
+        cairosvg.svg2png(bytestring=files['osmonauts_zeichen_flach_hell.svg'].encode(), write_to=os.path.join(OUT, 'osmonauts_zeichen_512.png'),
+                         output_width=512, output_height=512, background_color='#FFFFFF')
+        print('osmonauts_social.png\nosmonauts_zeichen_512.png')
+    except ImportError:
+        print('::warning::cairosvg missing - PNG files not rebuilt')
     print('\n'.join(sorted(files)))
 
 

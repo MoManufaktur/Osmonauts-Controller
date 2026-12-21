@@ -12,6 +12,8 @@ Wasserveredelung brand. Wordmark in Cormorant Garamond 600, subline in Lato Bold
 | `osmonauts_logo_verlauf.svg` | gradient wasserblau `#0095E3` → aqua `#00D8F1`, for large digital areas only |
 | `osmonauts_zeichen_*.svg` | mark alone (square): avatar, stickers, enclosure label |
 | `favicon.svg` | simplified mark for 16–32 px |
+| `osmonauts_social.png` | link preview 1280×640 (page `og:image`, GitHub Settings → Social preview) |
+| `osmonauts_zeichen_512.png` | mark as PNG, e.g. profile picture or app icon |
 
 Rules from the Wasserveredelung corporate design: in print, at small sizes and wherever only one colour is
 possible use the flat version. Do not distort, recolour, or add shadows or glow.
