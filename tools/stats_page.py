@@ -16,7 +16,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 logo_dir = os.path.join(here, '..', 'docs', 'logo')
 os.makedirs(os.path.join(site, 'logo'), exist_ok=True)
 for f in os.listdir(logo_dir):
-    if f.endswith('.svg'):
+    if f.endswith(('.svg', '.png')):
         shutil.copy(os.path.join(logo_dir, f), os.path.join(site, 'logo', f))
 
 # corporate design colours
@@ -185,14 +185,26 @@ logo = open(os.path.join(logo_dir, 'osmonauts_logo_flach_hell.svg'), encoding='u
 logo = re.sub(r' width="\d+" height="\d+"', '', logo, count=1).replace('<svg ', '<svg class="logo" ', 1)
 mark_dark = open(os.path.join(logo_dir, 'osmonauts_zeichen_flach_dunkel.svg'), encoding='utf-8').read()
 mark_dark = re.sub(r' width="\d+" height="\d+"', '', mark_dark, count=1).replace('<svg ', '<svg class="mark" ', 1)
+owner, name = repo.split('/')
+page_url = f'https://{owner.lower()}.github.io/{name}/'      # absolute URL - link previews need it
 updated = summary.get('updated', datetime.date.today().isoformat())
 
 page = f'''<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Osmonauts – OpenOsmosis Controller</title>
 <meta name="description" content="Freie Steuerung für DIY-Umkehrosmoseanlagen mit Arduino oder ESP32: Spülen, Filterwechsel-Erinnerung, Aquastop. Neueste Firmware und Downloadstatistik.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Osmonauts">
+<meta property="og:url" content="{page_url}">
 <meta property="og:title" content="Osmonauts – OpenOsmosis Controller">
-<meta property="og:description" content="Freie Steuerung für DIY-Umkehrosmoseanlagen mit Arduino oder ESP32.">
+<meta property="og:description" content="Freie Steuerung für DIY-Umkehrosmoseanlagen mit Arduino oder ESP32: Spülen, Filterwechsel-Erinnerung, Aquastop. Neueste Firmware und Downloadstatistik.">
+<meta property="og:image" content="{page_url}logo/osmonauts_social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Osmonauts – OpenOsmosis Controller: Logo mit Helm, Wassertropfen und Welle">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="logo/osmonauts_zeichen_512.png">
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5/400.css">
